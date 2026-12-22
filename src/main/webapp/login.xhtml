@@ -1,0 +1,31 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="jakarta.faces.html"
+                xmlns:ui="jakarta.faces.facelets"
+                xmlns:p="http://primefaces.org/ui"
+                template="/WEB-INF/templates/layout.xhtml">
+
+    <ui:define name="titel">Anmelden</ui:define>
+
+    <ui:define name="inhalt">
+        <h2>Anmelden</h2>
+        <p>Zum Eintragen für eine Bergung und zum Melden von geborgenen oder verschollenen Netzen
+           musst du angemeldet sein. Noch kein Konto?
+           <h:link outcome="registrieren" value="Hier registrieren"/>.</p>
+
+        <h:form id="loginForm">
+            <p:panel style="max-width: 520px;">
+                <div class="formular-raster">
+                    <p:outputLabel for="benutzer" value="Benutzername"/>
+                    <p:inputText id="benutzer" value="#{loginController.benutzername}"
+                                 required="true" requiredMessage="Bitte den Benutzernamen angeben."/>
+
+                    <p:outputLabel for="passwort" value="Passwort"/>
+                    <p:password id="passwort" value="#{loginController.passwort}"
+                                required="true" requiredMessage="Bitte das Passwort angeben."/>
+                </div>
+                <p:commandButton value="Anmelden" icon="pi pi-sign-in" ajax="false"
+                                 action="#{loginController.anmelden}" style="margin-top: 1em;"/>
+            </p:panel>
+        </h:form>
+    </ui:define>
+</ui:composition>

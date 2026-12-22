@@ -1,22 +1,40 @@
 <!DOCTYPE html>
 <html xmlns="http://www.w3.org/1999/xhtml"
       xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core"
       xmlns:ui="jakarta.faces.facelets"
-      xmlns:p="primefaces">
+      xmlns:p="http://primefaces.org/ui">
 <h:head>
     <title>Ghost Net Fishing – <ui:insert name="titel">Shea Sepherd</ui:insert></title>
     <meta name="viewport" content="width=device-width, initial-scale=1"/>
     <style>
         body { font-family: Arial, sans-serif; margin: 0; background: #f4f7f9; }
         .inhalt { max-width: 1100px; margin: 1.5em auto; padding: 0 1em; }
-        .kopf { background: #1f4e79; color: white; padding: 0.8em 1em; font-size: 1.3em; }
+        .kopf { background: #1f4e79; color: white; padding: 0.6em 1em; font-size: 1.3em;
+                display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5em; }
+        .kopf .benutzer { font-size: 0.75em; }
         .formular-raster { display: grid; grid-template-columns: 220px 1fr; gap: 0.8em 1em; align-items: center; }
         .kacheln { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1em; }
         .kachel-zahl { font-size: 2em; font-weight: bold; }
     </style>
 </h:head>
 <h:body>
-    <div class="kopf">Ghost Net Fishing · Shea Sepherd</div>
+    <h:form id="kopfForm" styleClass="kopf">
+        <span>Ghost Net Fishing · Shea Sepherd</span>
+        <span class="benutzer">
+            <h:panelGroup rendered="#{anmeldung.angemeldet}">
+                <i class="pi pi-user"/> #{anmeldung.person.name}
+                <p:commandButton value="Abmelden" icon="pi pi-sign-out" ajax="false" immediate="true"
+                                 action="#{anmeldung.abmelden}" styleClass="ui-button-secondary"
+                                 style="margin-left: 0.8em;"/>
+            </h:panelGroup>
+            <h:panelGroup rendered="#{not anmeldung.angemeldet}">
+                <p:button value="Anmelden" icon="pi pi-sign-in" outcome="/login" styleClass="ui-button-secondary"/>
+                <p:button value="Registrieren" icon="pi pi-user-plus" outcome="/registrieren"
+                          styleClass="ui-button-secondary" style="margin-left: 0.5em;"/>
+            </h:panelGroup>
+        </span>
+    </h:form>
     <h:form id="menuForm">
         <p:menubar>
             <p:menuitem value="Start" icon="pi pi-home" outcome="/index"/>

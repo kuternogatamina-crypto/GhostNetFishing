@@ -19,6 +19,9 @@ public class MeldenController {
     @Inject
     private GeisternetzDao netzDao;
 
+    @Inject
+    private Anmeldung anmeldung;
+
     private Double breitengrad;
     private Double laengengrad;
     private Integer geschaetzteGroesse;
@@ -29,7 +32,9 @@ public class MeldenController {
     public String melden() {
         FacesContext ctx = FacesContext.getCurrentInstance();
 
-        if (!anonym && (istLeer(name) || istLeer(telefon))) {
+        boolean mitKonto = !anonym && anmeldung.isAngemeldet();
+
+        if (!anonym && !mitKonto && (istLeer(name) || istLeer(telefon))) {
             ctx.addMessage(null, new FacesMessage(FacesMessage.SEVERITY_ERROR,
                     "Bitte Name und Telefonnummer angeben oder anonym melden.", null));
             return null;
@@ -39,7 +44,9 @@ public class MeldenController {
         netz.setBreitengrad(breitengrad);
         netz.setLaengengrad(laengengrad);
         netz.setGeschaetzteGroesse(geschaetzteGroesse);
-        if (!anonym) {
+        if (mitKonto) {
+            netz.setMeldendePerson(anmeldung.getPerson());
+        } else if (!anonym) {
             netz.setMeldendePerson(new Person(name.trim(), telefon.trim()));
         }
         netzDao.speichern(netz);

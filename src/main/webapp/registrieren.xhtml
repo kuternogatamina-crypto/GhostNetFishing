@@ -1,0 +1,48 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="jakarta.faces.html"
+                xmlns:f="jakarta.faces.core"
+                xmlns:ui="jakarta.faces.facelets"
+                xmlns:p="http://primefaces.org/ui"
+                template="/WEB-INF/templates/layout.xhtml">
+
+    <ui:define name="titel">Registrieren</ui:define>
+
+    <ui:define name="inhalt">
+        <h2>Registrieren</h2>
+        <p>Mit einem Konto kannst du dich für Bergungen eintragen. Name und Telefonnummer
+           brauchen wir für Rückfragen zur Bergung.</p>
+
+        <h:form id="regForm">
+            <p:panel style="max-width: 620px;">
+                <div class="formular-raster">
+                    <p:outputLabel for="name" value="Name"/>
+                    <p:inputText id="name" value="#{registrierungController.name}" maxlength="100"
+                                 required="true" requiredMessage="Bitte deinen Namen angeben."/>
+
+                    <p:outputLabel for="telefon" value="Telefonnummer"/>
+                    <p:inputText id="telefon" value="#{registrierungController.telefon}" maxlength="30"
+                                 required="true" requiredMessage="Bitte eine Telefonnummer angeben."
+                                 validatorMessage="Bitte eine gültige Telefonnummer angeben (nur Ziffern, Leerzeichen, +, -, /, Klammern).">
+                        <f:validateRegex pattern="[0-9+ ()/-]{5,30}"/>
+                    </p:inputText>
+
+                    <p:outputLabel for="benutzer" value="Benutzername"/>
+                    <p:inputText id="benutzer" value="#{registrierungController.benutzername}" maxlength="50"
+                                 required="true" requiredMessage="Bitte einen Benutzernamen wählen."/>
+
+                    <p:outputLabel for="pw1" value="Passwort (mind. 8 Zeichen)"/>
+                    <p:password id="pw1" value="#{registrierungController.passwort}" feedback="true"
+                                promptLabel="Bitte Passwort eingeben" weakLabel="schwach"
+                                goodLabel="mittel" strongLabel="stark"
+                                required="true" requiredMessage="Bitte ein Passwort wählen."/>
+
+                    <p:outputLabel for="pw2" value="Passwort wiederholen"/>
+                    <p:password id="pw2" value="#{registrierungController.passwortWiederholung}"
+                                required="true" requiredMessage="Bitte das Passwort wiederholen."/>
+                </div>
+                <p:commandButton value="Registrieren" icon="pi pi-user-plus" ajax="false"
+                                 action="#{registrierungController.registrieren}" style="margin-top: 1em;"/>
+            </p:panel>
+        </h:form>
+    </ui:define>
+</ui:composition>

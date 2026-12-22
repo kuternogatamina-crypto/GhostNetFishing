@@ -2,7 +2,7 @@
                 xmlns:h="jakarta.faces.html"
                 xmlns:f="jakarta.faces.core"
                 xmlns:ui="jakarta.faces.facelets"
-                xmlns:p="primefaces"
+                xmlns:p="http://primefaces.org/ui"
                 template="/WEB-INF/templates/layout.xhtml">
 
     <ui:define name="titel">Netz melden</ui:define>
@@ -44,8 +44,13 @@
                 </div>
 
                 <h:panelGroup id="personFelder" layout="block" style="margin-top: 0.8em;">
+                    <h:panelGroup layout="block"
+                                  rendered="#{not meldenController.anonym and anmeldung.angemeldet}">
+                        Du meldest als <strong>#{anmeldung.person.name}</strong>
+                        (Telefon #{anmeldung.person.telefon}).
+                    </h:panelGroup>
                     <h:panelGroup layout="block" styleClass="formular-raster"
-                                  rendered="#{not meldenController.anonym}">
+                                  rendered="#{not meldenController.anonym and not anmeldung.angemeldet}">
                         <p:outputLabel for="name" value="Name"/>
                         <p:inputText id="name" value="#{meldenController.name}" maxlength="100"/>
 

@@ -4,6 +4,7 @@ import java.util.List;
 
 import de.sheasepherd.ghostnet.model.Geisternetz;
 import de.sheasepherd.ghostnet.model.NetzStatus;
+import de.sheasepherd.ghostnet.model.Person;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
 import jakarta.persistence.EntityManager;
@@ -18,14 +19,19 @@ public class GeisternetzDao {
     @Inject
     private JpaProducer jpa;
 
-    /** Speichert ein neues Netz zusammen mit einer neuen meldenden Person. */
+    /** Speichert ein neues Netz, bei Bedarf zusammen mit einer neuen meldenden Person. */
     public void speichern(Geisternetz netz) {
         EntityManager em = jpa.erzeugeEntityManager();
         EntityTransaction tx = em.getTransaction();
         try {
             tx.begin();
-            if (netz.getMeldendePerson() != null) {
-                em.persist(netz.getMeldendePerson());
+            Person melder = netz.getMeldendePerson();
+            if (melder != null) {
+                if (melder.getId() == null) {
+                    em.persist(melder);          // Meldung mit Name und Telefon, ohne Konto
+                } else {
+                    netz.setMeldendePerson(em.getReference(Person.class, melder.getId()));
+                }
             }
             em.persist(netz);
             tx.commit();
