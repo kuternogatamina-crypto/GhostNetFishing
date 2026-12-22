@@ -1,0 +1,7 @@
+target/
+.settings/
+.classpath
+.project
+*.mv.db
+*.trace.db
+.metadata/

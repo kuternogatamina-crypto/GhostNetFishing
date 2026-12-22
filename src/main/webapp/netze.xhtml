@@ -1,0 +1,67 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="jakarta.faces.html"
+                xmlns:f="jakarta.faces.core"
+                xmlns:ui="jakarta.faces.facelets"
+                xmlns:p="primefaces"
+                template="/WEB-INF/templates/layout.xhtml">
+
+    <ui:define name="titel">Alle Netze</ui:define>
+
+    <ui:define name="inhalt">
+        <h2>Gemeldete Geisternetze</h2>
+
+        <h:form id="listeForm">
+            <p:dataTable id="netzTabelle" var="netz" value="#{netzListeController.netze}"
+                         filteredValue="#{netzListeController.gefilterteNetze}"
+                         rows="15" paginator="true" paginatorPosition="bottom"
+                         emptyMessage="Es wurden noch keine Netze gemeldet."
+                         sortMode="single" widgetVar="netzTabelleWidget">
+
+                <p:column headerText="Nr." sortBy="#{netz.id}" style="width: 4em;">
+                    #{netz.id}
+                </p:column>
+
+                <p:column headerText="Gemeldet am" sortBy="#{netz.gemeldetAm}">
+                    <h:outputText value="#{netz.gemeldetAm}">
+                        <f:convertDateTime type="localDateTime" pattern="dd.MM.yyyy HH:mm"/>
+                    </h:outputText>
+                </p:column>
+
+                <p:column headerText="Position">
+                    <h:outputText value="#{netz.breitengrad}">
+                        <f:convertNumber minFractionDigits="4" maxFractionDigits="6" locale="de"/>
+                    </h:outputText>
+                    <h:outputText value=" / "/>
+                    <h:outputText value="#{netz.laengengrad}">
+                        <f:convertNumber minFractionDigits="4" maxFractionDigits="6" locale="de"/>
+                    </h:outputText>
+                </p:column>
+
+                <p:column headerText="Größe (m²)" sortBy="#{netz.geschaetzteGroesse}">
+                    <h:outputText value="#{netz.geschaetzteGroesse}">
+                        <f:convertNumber locale="de"/>
+                    </h:outputText>
+                </p:column>
+
+                <p:column headerText="Status" sortBy="#{netz.status}" filterBy="#{netz.status.bezeichnung}"
+                          filterMatchMode="exact">
+                    <f:facet name="filter">
+                        <p:selectOneMenu onchange="PF('netzTabelleWidget').filter()">
+                            <f:selectItem itemLabel="Alle" itemValue="" noSelectionOption="true"/>
+                            <f:selectItems value="#{netzListeController.alleStatus}" var="s"
+                                           itemLabel="#{s.bezeichnung}" itemValue="#{s.bezeichnung}"/>
+                        </p:selectOneMenu>
+                    </f:facet>
+                    <p:tag value="#{netz.status.bezeichnung}"
+                           severity="#{netz.status == 'GEMELDET' ? 'warning'
+                                     : netz.status == 'BERGUNG_BEVORSTEHEND' ? 'info'
+                                     : netz.status == 'GEBORGEN' ? 'success' : 'danger'}"/>
+                </p:column>
+
+                <p:column headerText="Gemeldet von">
+                    #{netz.anonym ? 'anonym' : netz.meldendePerson.name}
+                </p:column>
+            </p:dataTable>
+        </h:form>
+    </ui:define>
+</ui:composition>

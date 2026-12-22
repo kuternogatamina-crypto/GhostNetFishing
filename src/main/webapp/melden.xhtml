@@ -1,0 +1,62 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="jakarta.faces.html"
+                xmlns:f="jakarta.faces.core"
+                xmlns:ui="jakarta.faces.facelets"
+                xmlns:p="primefaces"
+                template="/WEB-INF/templates/layout.xhtml">
+
+    <ui:define name="titel">Netz melden</ui:define>
+
+    <ui:define name="inhalt">
+        <h2>Geisternetz melden</h2>
+        <p>Gib die Position in Dezimalgrad an, zum Beispiel 54,3210 und 10,1234.
+           Nördliche Breite und östliche Länge sind positiv, südliche und westliche negativ.</p>
+
+        <h:form id="meldeForm">
+            <p:panel header="Angaben zum Netz">
+                <div class="formular-raster">
+                    <p:outputLabel for="breite" value="Breitengrad (−90 bis 90)"/>
+                    <p:inputNumber id="breite" value="#{meldenController.breitengrad}"
+                                   required="true" requiredMessage="Bitte den Breitengrad angeben."
+                                   minValue="-90" maxValue="90" decimalPlaces="6"
+                                   decimalSeparator="," thousandSeparator=""/>
+
+                    <p:outputLabel for="laenge" value="Längengrad (−180 bis 180)"/>
+                    <p:inputNumber id="laenge" value="#{meldenController.laengengrad}"
+                                   required="true" requiredMessage="Bitte den Längengrad angeben."
+                                   minValue="-180" maxValue="180" decimalPlaces="6"
+                                   decimalSeparator="," thousandSeparator=""/>
+
+                    <p:outputLabel for="groesse" value="Geschätzte Größe in m²"/>
+                    <p:inputNumber id="groesse" value="#{meldenController.geschaetzteGroesse}"
+                                   required="true" requiredMessage="Bitte die geschätzte Größe angeben."
+                                   minValue="1" maxValue="1000000" decimalPlaces="0"
+                                   thousandSeparator="."/>
+                </div>
+            </p:panel>
+
+            <p:panel header="Angaben zu dir" style="margin-top: 1em;">
+                <div class="formular-raster">
+                    <p:outputLabel for="anonym" value="Anonym melden"/>
+                    <p:toggleSwitch id="anonym" value="#{meldenController.anonym}">
+                        <p:ajax update="personFelder"/>
+                    </p:toggleSwitch>
+                </div>
+
+                <h:panelGroup id="personFelder" layout="block" style="margin-top: 0.8em;">
+                    <h:panelGroup layout="block" styleClass="formular-raster"
+                                  rendered="#{not meldenController.anonym}">
+                        <p:outputLabel for="name" value="Name"/>
+                        <p:inputText id="name" value="#{meldenController.name}" maxlength="100"/>
+
+                        <p:outputLabel for="telefon" value="Telefonnummer"/>
+                        <p:inputText id="telefon" value="#{meldenController.telefon}" maxlength="30"/>
+                    </h:panelGroup>
+                </h:panelGroup>
+            </p:panel>
+
+            <p:commandButton value="Netz melden" icon="pi pi-send" ajax="false"
+                             action="#{meldenController.melden}" style="margin-top: 1em;"/>
+        </h:form>
+    </ui:define>
+</ui:composition>

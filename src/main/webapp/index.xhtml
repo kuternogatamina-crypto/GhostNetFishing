@@ -1,0 +1,35 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="jakarta.faces.html"
+                xmlns:ui="jakarta.faces.facelets"
+                xmlns:p="primefaces"
+                template="/WEB-INF/templates/layout.xhtml">
+
+    <ui:define name="titel">Start</ui:define>
+
+    <ui:define name="inhalt">
+        <h2>Gemeinsam gegen Geisternetze</h2>
+        <p>Hier können herrenlose Fischernetze im Meer gemeldet und ihre Bergung organisiert werden.
+           Melden geht auch ohne Anmeldung und auf Wunsch anonym.</p>
+
+        <div class="kacheln">
+            <p:card title="Gemeldet">
+                <div class="kachel-zahl">#{startController.anzahlGemeldet}</div>
+            </p:card>
+            <p:card title="Bergung bevorstehend">
+                <div class="kachel-zahl">#{startController.anzahlBergungBevorstehend}</div>
+            </p:card>
+            <p:card title="Geborgen">
+                <div class="kachel-zahl">#{startController.anzahlGeborgen}</div>
+            </p:card>
+            <p:card title="Verschollen">
+                <div class="kachel-zahl">#{startController.anzahlVerschollen}</div>
+            </p:card>
+        </div>
+
+        <p style="margin-top: 1.5em;">
+            <p:button value="Geisternetz melden" icon="pi pi-plus" outcome="melden"/>
+            <p:button value="Alle Netze ansehen" icon="pi pi-list" outcome="netze"
+                      styleClass="ui-button-outlined" style="margin-left: 0.5em;"/>
+        </p>
+    </ui:define>
+</ui:composition>
