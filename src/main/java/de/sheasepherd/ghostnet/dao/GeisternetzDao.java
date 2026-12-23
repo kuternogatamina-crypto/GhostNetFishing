@@ -10,16 +10,13 @@ import jakarta.inject.Inject;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.EntityTransaction;
 
-/**
- * Datenbankzugriff fuer Geisternetze.
- */
+/** Datenbankzugriff für Geisternetze. */
 @ApplicationScoped
 public class GeisternetzDao {
 
     @Inject
     private JpaProducer jpa;
 
-    /** Speichert ein neues Netz, bei Bedarf zusammen mit einer neuen meldenden Person. */
     public void speichern(Geisternetz netz) {
         EntityManager em = jpa.erzeugeEntityManager();
         EntityTransaction tx = em.getTransaction();
@@ -27,11 +24,7 @@ public class GeisternetzDao {
             tx.begin();
             Person melder = netz.getMeldendePerson();
             if (melder != null) {
-                if (melder.getId() == null) {
-                    em.persist(melder);          // Meldung mit Name und Telefon, ohne Konto
-                } else {
-                    netz.setMeldendePerson(em.getReference(Person.class, melder.getId()));
-                }
+                netz.setMeldendePerson(em.getReference(Person.class, melder.getId()));
             }
             em.persist(netz);
             tx.commit();
@@ -45,7 +38,6 @@ public class GeisternetzDao {
         }
     }
 
-    /** Alle Netze, die neuesten zuerst. */
     public List<Geisternetz> alle() {
         EntityManager em = jpa.erzeugeEntityManager();
         try {
@@ -57,7 +49,6 @@ public class GeisternetzDao {
         }
     }
 
-    /** Anzahl der Netze mit dem angegebenen Status. */
     public long anzahl(NetzStatus status) {
         EntityManager em = jpa.erzeugeEntityManager();
         try {

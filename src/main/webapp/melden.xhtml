@@ -49,13 +49,12 @@
                         Du meldest als <strong>#{anmeldung.person.name}</strong>
                         (Telefon #{anmeldung.person.telefon}).
                     </h:panelGroup>
-                    <h:panelGroup layout="block" styleClass="formular-raster"
+                    <h:panelGroup layout="block"
                                   rendered="#{not meldenController.anonym and not anmeldung.angemeldet}">
-                        <p:outputLabel for="name" value="Name"/>
-                        <p:inputText id="name" value="#{meldenController.name}" maxlength="100"/>
-
-                        <p:outputLabel for="telefon" value="Telefonnummer"/>
-                        <p:inputText id="telefon" value="#{meldenController.telefon}" maxlength="30"/>
+                        Um mit deinem Namen zu melden, musst du angemeldet sein.
+                        <h:link outcome="login" value="Anmelden"/> oder
+                        <h:link outcome="registrieren" value="Registrieren"/>.
+                        Ohne Anmeldung kannst du jederzeit anonym melden.
                     </h:panelGroup>
                 </h:panelGroup>
             </p:panel>
