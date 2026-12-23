@@ -49,6 +49,20 @@ public class GeisternetzDao {
         }
     }
 
+    public List<Geisternetz> offeneNetze() {
+        EntityManager em = jpa.erzeugeEntityManager();
+        try {
+            // noch nicht geborgen und nicht verschollen, älteste zuerst
+            return em.createQuery(
+                    "SELECT n FROM Geisternetz n WHERE n.status IN :status ORDER BY n.gemeldetAm",
+                    Geisternetz.class)
+                    .setParameter("status", List.of(NetzStatus.GEMELDET, NetzStatus.BERGUNG_BEVORSTEHEND))
+                    .getResultList();
+        } finally {
+            em.close();
+        }
+    }
+
     public long anzahl(NetzStatus status) {
         EntityManager em = jpa.erzeugeEntityManager();
         try {
