@@ -38,6 +38,15 @@ public class GeisternetzDao {
         }
     }
 
+    public Geisternetz finde(Long id) {
+        EntityManager em = jpa.erzeugeEntityManager();
+        try {
+            return em.find(Geisternetz.class, id);
+        } finally {
+            em.close();
+        }
+    }
+
     public List<Geisternetz> alle() {
         EntityManager em = jpa.erzeugeEntityManager();
         try {

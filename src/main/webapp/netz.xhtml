@@ -1,0 +1,67 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="jakarta.faces.html"
+                xmlns:f="jakarta.faces.core"
+                xmlns:ui="jakarta.faces.facelets"
+                xmlns:p="http://primefaces.org/ui"
+                template="/WEB-INF/templates/layout.xhtml">
+
+    <ui:define name="metadata">
+        <f:metadata>
+            <f:viewParam name="id" value="#{netzDetailController.id}"/>
+            <f:viewAction action="#{netzDetailController.laden}"/>
+        </f:metadata>
+    </ui:define>
+
+    <ui:define name="titel">Netz im Detail</ui:define>
+
+    <ui:define name="inhalt">
+        <h:panelGroup rendered="#{netzDetailController.netz == null}">
+            <h2>Netz nicht gefunden</h2>
+            <p>Zu dieser Nummer gibt es kein Geisternetz.</p>
+        </h:panelGroup>
+
+        <h:panelGroup rendered="#{netzDetailController.netz != null}">
+            <ui:param name="netz" value="#{netzDetailController.netz}"/>
+            <h2>Geisternetz Nr. #{netz.id}</h2>
+
+            <p:panel style="max-width: 720px;">
+                <div class="formular-raster">
+                    <strong>Status</strong>
+                    <p:tag value="#{netz.status.bezeichnung}"
+                           severity="#{netz.status == 'GEMELDET' ? 'warning'
+                                     : netz.status == 'BERGUNG_BEVORSTEHEND' ? 'info'
+                                     : netz.status == 'GEBORGEN' ? 'success' : 'danger'}"/>
+
+                    <strong>Gemeldet am</strong>
+                    <h:outputText value="#{netz.gemeldetAm}">
+                        <f:convertDateTime type="localDateTime" pattern="dd.MM.yyyy HH:mm"/>
+                    </h:outputText>
+
+                    <strong>Breitengrad</strong>
+                    <h:outputText value="#{netz.breitengrad}">
+                        <f:convertNumber minFractionDigits="4" maxFractionDigits="6" locale="de"/>
+                    </h:outputText>
+
+                    <strong>Längengrad</strong>
+                    <h:outputText value="#{netz.laengengrad}">
+                        <f:convertNumber minFractionDigits="4" maxFractionDigits="6" locale="de"/>
+                    </h:outputText>
+
+                    <strong>Geschätzte Größe</strong>
+                    <h:outputText value="#{netz.geschaetzteGroesse} m²"/>
+
+                    <strong>Gemeldet von</strong>
+                    <h:outputText value="#{netz.anonym ? 'anonym' : netz.meldendePerson.name}"/>
+
+                    <strong>Bergende Person</strong>
+                    <h:outputText value="#{netz.bergendePerson == null ? 'noch niemand' : netz.bergendePerson.name}"/>
+                </div>
+            </p:panel>
+        </h:panelGroup>
+
+        <p style="margin-top: 1em;">
+            <p:button value="Zurück zur Liste" icon="pi pi-arrow-left" outcome="zuBergen"
+                      styleClass="ui-button-outlined"/>
+        </p>
+    </ui:define>
+</ui:composition>
