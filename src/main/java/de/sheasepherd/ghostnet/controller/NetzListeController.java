@@ -10,9 +10,7 @@ import jakarta.faces.view.ViewScoped;
 import jakarta.inject.Inject;
 import jakarta.inject.Named;
 
-/**
- * Liste aller Netze mit Sortierung und Filter nach Status.
- */
+/** Liste aller Netze. */
 @Named
 @ViewScoped
 public class NetzListeController implements java.io.Serializable {

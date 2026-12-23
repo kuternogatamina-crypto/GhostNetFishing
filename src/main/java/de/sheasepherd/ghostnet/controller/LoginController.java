@@ -9,9 +9,7 @@ import jakarta.faces.context.FacesContext;
 import jakarta.inject.Inject;
 import jakarta.inject.Named;
 
-/**
- * Anmeldung mit Benutzername und Passwort.
- */
+/** Anmeldung mit Benutzername und Passwort. */
 @Named
 @RequestScoped
 public class LoginController {
@@ -30,7 +28,6 @@ public class LoginController {
         Person person = personDao.findeNachBenutzername(benutzername == null ? "" : benutzername.trim());
 
         if (person == null || !PasswortHasher.pruefen(passwort, person.getPasswortHash())) {
-            // Bewusst keine Angabe, ob der Benutzername oder das Passwort falsch war
             ctx.addMessage(null, new FacesMessage(FacesMessage.SEVERITY_ERROR,
                     "Benutzername oder Passwort ist falsch.", null));
             return null;

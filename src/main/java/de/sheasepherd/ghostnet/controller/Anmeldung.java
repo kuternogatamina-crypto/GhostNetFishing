@@ -9,9 +9,7 @@ import jakarta.faces.context.FacesContext;
 import jakarta.inject.Named;
 import jakarta.servlet.http.HttpServletRequest;
 
-/**
- * Merkt sich fuer die Dauer der Sitzung, wer angemeldet ist.
- */
+/** Angemeldete Person der aktuellen Sitzung. */
 @Named
 @SessionScoped
 public class Anmeldung implements Serializable {
@@ -20,7 +18,6 @@ public class Anmeldung implements Serializable {
 
     private Person person;
 
-    /** Meldet die Person an und vergibt eine neue Sitzungs-ID (Schutz vor Session Fixation). */
     public void anmelden(Person person) {
         ExternalContext ext = FacesContext.getCurrentInstance().getExternalContext();
         ((HttpServletRequest) ext.getRequest()).changeSessionId();

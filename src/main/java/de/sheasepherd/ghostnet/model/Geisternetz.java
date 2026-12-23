@@ -13,9 +13,7 @@ import jakarta.persistence.ManyToOne;
 import jakarta.persistence.PrePersist;
 import jakarta.persistence.Version;
 
-/**
- * Ein gemeldetes Geisternetz mit Position, Groesse und Status.
- */
+/** Gemeldetes Geisternetz. */
 @Entity
 public class Geisternetz {
 
@@ -23,15 +21,12 @@ public class Geisternetz {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    /** Dezimalgrad, -90 bis 90. */
     @Column(nullable = false)
     private Double breitengrad;
 
-    /** Dezimalgrad, -180 bis 180. */
     @Column(nullable = false)
     private Double laengengrad;
 
-    /** Geschaetzte Groesse in Quadratmetern, mindestens 1. */
     @Column(nullable = false)
     private Integer geschaetzteGroesse;
 
@@ -42,19 +37,15 @@ public class Geisternetz {
     @Column(nullable = false)
     private LocalDateTime gemeldetAm;
 
-    /** null bedeutet: anonym gemeldet. */
     @ManyToOne
     private Person meldendePerson;
 
-    /** Person, die sich fuer die Bergung eingetragen hat. */
     @ManyToOne
     private Person bergendePerson;
 
-    /** Person, die das Netz als verschollen gemeldet hat. */
     @ManyToOne
     private Person verschollenGemeldetVon;
 
-    /** Schutz gegen gleichzeitige Aenderungen (optimistisches Sperren). */
     @Version
     private Long version;
 

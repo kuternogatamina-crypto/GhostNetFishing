@@ -8,9 +8,7 @@ import jakarta.inject.Inject;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.EntityTransaction;
 
-/**
- * Datenbankzugriff fuer Personen.
- */
+/** Datenbankzugriff für Personen. */
 @ApplicationScoped
 public class PersonDao {
 

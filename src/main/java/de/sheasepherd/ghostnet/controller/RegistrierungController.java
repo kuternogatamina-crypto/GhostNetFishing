@@ -10,9 +10,7 @@ import jakarta.inject.Inject;
 import jakarta.inject.Named;
 import jakarta.persistence.PersistenceException;
 
-/**
- * Registrierung fuer bergende Personen mit Name, Telefon, Benutzername und Passwort.
- */
+/** Registrierung neuer Personen. */
 @Named
 @RequestScoped
 public class RegistrierungController {
@@ -51,7 +49,6 @@ public class RegistrierungController {
         try {
             personDao.speichern(person);
         } catch (PersistenceException e) {
-            // z. B. wenn sich gleichzeitig jemand mit demselben Namen registriert hat
             return fehler(ctx, "Dieser Benutzername ist schon vergeben.");
         }
 

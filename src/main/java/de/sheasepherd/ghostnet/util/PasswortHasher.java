@@ -9,10 +9,7 @@ import java.util.Base64;
 import javax.crypto.SecretKeyFactory;
 import javax.crypto.spec.PBEKeySpec;
 
-/**
- * Erzeugt und prueft gesalzene Passwort-Hashes mit PBKDF2 (HMAC-SHA256).
- * Gespeichert wird "iterationen:salz:hash", jeweils Base64-kodiert.
- */
+/** Passwort-Hashes mit PBKDF2 und Salt. */
 public final class PasswortHasher {
 
     private static final String ALGORITHMUS = "PBKDF2WithHmacSHA256";
@@ -45,7 +42,6 @@ public final class PasswortHasher {
         byte[] salz = b64.decode(teile[1]);
         byte[] erwartet = b64.decode(teile[2]);
         byte[] berechnet = pbkdf2(passwort.toCharArray(), salz, iterationen);
-        // Vergleich in konstanter Zeit
         return MessageDigest.isEqual(erwartet, berechnet);
     }
 

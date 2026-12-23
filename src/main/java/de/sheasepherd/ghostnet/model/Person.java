@@ -8,11 +8,7 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 
-/**
- * Eine Person, die Netze meldet oder birgt.
- * Meldende Personen ohne Konto haben nur Name und Telefonnummer.
- * Benutzername und Passwort werden erst bei der Registrierung gesetzt.
- */
+/** Meldende oder bergende Person. */
 @Entity
 public class Person implements Serializable {
 
@@ -31,12 +27,10 @@ public class Person implements Serializable {
     @Column(unique = true, length = 50)
     private String benutzername;
 
-    /** Gesalzener Hash des Passworts, niemals das Passwort selbst. */
     @Column(length = 200)
     private String passwortHash;
 
     public Person() {
-        // fuer JPA
     }
 
     public Person(String name, String telefon) {

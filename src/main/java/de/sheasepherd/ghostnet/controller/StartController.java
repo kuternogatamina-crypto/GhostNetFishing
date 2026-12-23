@@ -6,9 +6,7 @@ import jakarta.enterprise.context.RequestScoped;
 import jakarta.inject.Inject;
 import jakarta.inject.Named;
 
-/**
- * Liefert die Zahlen fuer die Uebersicht auf der Startseite.
- */
+/** Zahlen für die Startseite. */
 @Named
 @RequestScoped
 public class StartController {

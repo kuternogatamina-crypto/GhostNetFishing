@@ -6,7 +6,6 @@
 
     <display-name>Ghost Net Fishing</display-name>
 
-    <!-- Waehrend der Entwicklung ausfuehrliche Fehlermeldungen anzeigen -->
     <context-param>
         <param-name>jakarta.faces.PROJECT_STAGE</param-name>
         <param-value>Development</param-value>
@@ -21,6 +20,11 @@
         <servlet-name>Faces Servlet</servlet-name>
         <url-pattern>*.xhtml</url-pattern>
     </servlet-mapping>
+
+    <error-page>
+        <exception-type>jakarta.faces.application.ViewExpiredException</exception-type>
+        <location>/index.xhtml</location>
+    </error-page>
 
     <welcome-file-list>
         <welcome-file>index.xhtml</welcome-file>

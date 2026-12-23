@@ -1,9 +1,6 @@
 package de.sheasepherd.ghostnet.model;
 
-/**
- * Die vier Zustaende, die ein Geisternetz durchlaufen kann
- * (siehe Zustandsdiagramm, Abb. 1).
- */
+/** Status eines Geisternetzes. */
 public enum NetzStatus {
 
     GEMELDET("Gemeldet"),
@@ -17,7 +14,6 @@ public enum NetzStatus {
         this.bezeichnung = bezeichnung;
     }
 
-    /** Lesbarer Name fuer die Oberflaeche. */
     public String getBezeichnung() {
         return bezeichnung;
     }

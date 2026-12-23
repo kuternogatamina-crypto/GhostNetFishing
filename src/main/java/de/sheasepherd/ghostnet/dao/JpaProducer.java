@@ -6,11 +6,7 @@ import jakarta.persistence.EntityManager;
 import jakarta.persistence.EntityManagerFactory;
 import jakarta.persistence.Persistence;
 
-/**
- * Haelt die eine EntityManagerFactory der Anwendung.
- * Tomcat bietet keine verwalteten Transaktionen, deshalb erzeugen
- * die DAOs fuer jede Aktion einen eigenen EntityManager.
- */
+/** Erzeugt die EntityManager. */
 @ApplicationScoped
 public class JpaProducer {
 
