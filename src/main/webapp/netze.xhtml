@@ -18,7 +18,9 @@
                          sortMode="single" widgetVar="netzTabelleWidget">
 
                 <p:column headerText="Nr." sortBy="#{netz.id}" style="width: 4em;">
-                    #{netz.id}
+                    <h:link outcome="netz" value="#{netz.id}">
+                        <f:param name="id" value="#{netz.id}"/>
+                    </h:link>
                 </p:column>
 
                 <p:column headerText="Gemeldet am" sortBy="#{netz.gemeldetAm}">
@@ -60,6 +62,12 @@
 
                 <p:column headerText="Gemeldet von">
                     #{netz.anonym ? 'anonym' : netz.meldendePerson.name}
+                </p:column>
+                <p:column headerText="" style="width: 7em;">
+                    <p:button value="Details" icon="pi pi-search" outcome="netz"
+                              styleClass="ui-button-outlined ui-button-sm">
+                        <f:param name="id" value="#{netz.id}"/>
+                    </p:button>
                 </p:column>
             </p:dataTable>
         </h:form>
