@@ -5,6 +5,7 @@ import java.util.List;
 import de.sheasepherd.ghostnet.model.Geisternetz;
 import de.sheasepherd.ghostnet.model.NetzStatus;
 import de.sheasepherd.ghostnet.model.Person;
+import de.sheasepherd.ghostnet.util.AktionNichtMoeglichException;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
 import jakarta.persistence.EntityManager;
@@ -27,6 +28,29 @@ public class GeisternetzDao {
                 netz.setMeldendePerson(em.getReference(Person.class, melder.getId()));
             }
             em.persist(netz);
+            tx.commit();
+        } catch (RuntimeException e) {
+            if (tx.isActive()) {
+                tx.rollback();
+            }
+            throw e;
+        } finally {
+            em.close();
+        }
+    }
+
+    public void bergungUebernehmen(Long netzId, Long personId) {
+        EntityManager em = jpa.erzeugeEntityManager();
+        EntityTransaction tx = em.getTransaction();
+        try {
+            tx.begin();
+            Geisternetz netz = em.find(Geisternetz.class, netzId);
+            // nur freie, gemeldete Netze
+            if (netz == null || netz.getStatus() != NetzStatus.GEMELDET || netz.getBergendePerson() != null) {
+                throw new AktionNichtMoeglichException("Dieses Netz kann nicht mehr übernommen werden.");
+            }
+            netz.setBergendePerson(em.getReference(Person.class, personId));
+            netz.setStatus(NetzStatus.BERGUNG_BEVORSTEHEND);
             tx.commit();
         } catch (RuntimeException e) {
             if (tx.isActive()) {

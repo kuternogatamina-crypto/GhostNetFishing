@@ -4,6 +4,9 @@ import java.io.Serializable;
 
 import de.sheasepherd.ghostnet.dao.GeisternetzDao;
 import de.sheasepherd.ghostnet.model.Geisternetz;
+import de.sheasepherd.ghostnet.util.AktionNichtMoeglichException;
+import jakarta.faces.application.FacesMessage;
+import jakarta.faces.context.FacesContext;
 import jakarta.faces.view.ViewScoped;
 import jakarta.inject.Inject;
 import jakarta.inject.Named;
@@ -18,6 +21,9 @@ public class NetzDetailController implements Serializable {
     @Inject
     private GeisternetzDao netzDao;
 
+    @Inject
+    private Anmeldung anmeldung;
+
     private Long id;
     private Geisternetz netz;
 
@@ -25,6 +31,24 @@ public class NetzDetailController implements Serializable {
         if (id != null) {
             netz = netzDao.finde(id);
         }
+    }
+
+    public void bergungUebernehmen() {
+        if (!anmeldung.isAngemeldet()) {
+            meldung(FacesMessage.SEVERITY_ERROR, "Bitte melde dich an, um eine Bergung zu übernehmen.");
+            return;
+        }
+        try {
+            netzDao.bergungUebernehmen(id, anmeldung.getPerson().getId());
+            meldung(FacesMessage.SEVERITY_INFO, "Du hast die Bergung übernommen. Danke!");
+        } catch (AktionNichtMoeglichException e) {
+            meldung(FacesMessage.SEVERITY_ERROR, e.getMessage());
+        }
+        laden();
+    }
+
+    private void meldung(FacesMessage.Severity art, String text) {
+        FacesContext.getCurrentInstance().addMessage(null, new FacesMessage(art, text, null));
     }
 
     public Long getId() { return id; }
