@@ -60,6 +60,10 @@
                                      : netz.status == 'GEBORGEN' ? 'success' : 'danger'}"/>
                 </p:column>
 
+                <p:column headerText="Bergende Person">
+                    #{netz.bergendePerson == null ? 'noch niemand' : netz.bergendePerson.name}
+                </p:column>
+
                 <p:column headerText="Gemeldet von">
                     #{netz.anonym ? 'anonym' : netz.meldendePerson.name}
                 </p:column>

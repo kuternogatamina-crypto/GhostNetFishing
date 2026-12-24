@@ -48,6 +48,10 @@
                     <p:tag value="#{netz.status.bezeichnung}"
                            severity="#{netz.status == 'GEMELDET' ? 'warning' : 'info'}"/>
                 </p:column>
+                <p:column headerText="Bergende Person">
+                    #{netz.bergendePerson == null ? 'noch niemand' : netz.bergendePerson.name}
+                </p:column>
+
                 <p:column headerText="" style="width: 7em;">
                     <p:button value="Details" icon="pi pi-search" outcome="netz"
                               styleClass="ui-button-outlined ui-button-sm">
