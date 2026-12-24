@@ -20,6 +20,7 @@
             <p>Zu dieser Nummer gibt es kein Geisternetz.</p>
         </h:panelGroup>
 
+        <h:form id="detailForm">
         <h:panelGroup rendered="#{netzDetailController.netz != null}">
             <ui:param name="netz" value="#{netzDetailController.netz}"/>
             <h2>Geisternetz Nr. #{netz.id}</h2>
@@ -57,7 +58,19 @@
                     <h:outputText value="#{netz.bergendePerson == null ? 'noch niemand' : netz.bergendePerson.name}"/>
                 </div>
             </p:panel>
+
+            <h:panelGroup layout="block" style="margin-top: 1em;"
+                          rendered="#{netz.status == 'GEMELDET'}">
+                <p:commandButton value="Bergung übernehmen" icon="pi pi-check"
+                                 action="#{netzDetailController.bergungUebernehmen}"
+                                 update="@form" rendered="#{anmeldung.angemeldet}"/>
+                <h:panelGroup rendered="#{not anmeldung.angemeldet}">
+                    Um die Bergung zu übernehmen, bitte
+                    <h:link outcome="login" value="anmelden"/>.
+                </h:panelGroup>
+            </h:panelGroup>
         </h:panelGroup>
+        </h:form>
 
         <p style="margin-top: 1em;">
             <p:button value="Zurück zur Liste" icon="pi pi-arrow-left" outcome="zuBergen"
