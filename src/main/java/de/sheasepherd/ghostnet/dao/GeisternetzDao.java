@@ -10,10 +10,15 @@ import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.EntityTransaction;
+import jakarta.persistence.OptimisticLockException;
+import jakarta.persistence.RollbackException;
 
 /** Datenbankzugriff für Geisternetze. */
 @ApplicationScoped
 public class GeisternetzDao {
+
+    private static final String VERGEBEN =
+            "Jemand anderes hat dieses Netz gerade übernommen. Bitte wähle ein anderes Netz.";
 
     @Inject
     private JpaProducer jpa;
@@ -45,13 +50,22 @@ public class GeisternetzDao {
         try {
             tx.begin();
             Geisternetz netz = em.find(Geisternetz.class, netzId);
+            if (netz != null && netz.getBergendePerson() != null) {
+                throw new AktionNichtMoeglichException(VERGEBEN);
+            }
             // nur freie, gemeldete Netze
-            if (netz == null || netz.getStatus() != NetzStatus.GEMELDET || netz.getBergendePerson() != null) {
+            if (netz == null || netz.getStatus() != NetzStatus.GEMELDET) {
                 throw new AktionNichtMoeglichException("Dieses Netz kann nicht mehr übernommen werden.");
             }
             netz.setBergendePerson(em.getReference(Person.class, personId));
             netz.setStatus(NetzStatus.BERGUNG_BEVORSTEHEND);
             tx.commit();
+        } catch (RollbackException | OptimisticLockException e) {
+            // gleichzeitig von jemand anderem geändert (Version passt nicht mehr)
+            if (tx.isActive()) {
+                tx.rollback();
+            }
+            throw new AktionNichtMoeglichException(VERGEBEN);
         } catch (RuntimeException e) {
             if (tx.isActive()) {
                 tx.rollback();
