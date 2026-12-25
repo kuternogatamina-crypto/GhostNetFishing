@@ -110,6 +110,20 @@ public class GeisternetzDao {
         }
     }
 
+    public List<Geisternetz> netzeVon(Long personId) {
+        EntityManager em = jpa.erzeugeEntityManager();
+        try {
+            // alle Netze, die diese Person birgt oder geborgen hat
+            return em.createQuery(
+                    "SELECT n FROM Geisternetz n WHERE n.bergendePerson.id = :pid ORDER BY n.gemeldetAm",
+                    Geisternetz.class)
+                    .setParameter("pid", personId)
+                    .getResultList();
+        } finally {
+            em.close();
+        }
+    }
+
     public long anzahl(NetzStatus status) {
         EntityManager em = jpa.erzeugeEntityManager();
         try {
