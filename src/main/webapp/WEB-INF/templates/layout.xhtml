@@ -42,6 +42,8 @@
             <p:menuitem value="Netz melden" icon="pi pi-plus" outcome="/melden"/>
             <p:menuitem value="Alle Netze" icon="pi pi-list" outcome="/netze"/>
             <p:menuitem value="Noch zu bergen" icon="pi pi-flag" outcome="/zuBergen"/>
+            <p:menuitem value="Meine Bergungen" icon="pi pi-user" outcome="/meineBergungen"
+                        rendered="#{anmeldung.angemeldet}"/>
         </p:menubar>
     </h:form>
     <div class="inhalt">
