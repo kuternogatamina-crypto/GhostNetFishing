@@ -69,6 +69,14 @@
                     <h:link outcome="login" value="anmelden"/>.
                 </h:panelGroup>
             </h:panelGroup>
+
+            <h:panelGroup layout="block" style="margin-top: 1em;"
+                          rendered="#{netz.status == 'BERGUNG_BEVORSTEHEND' and anmeldung.angemeldet
+                                      and netz.bergendePerson.id == anmeldung.person.id}">
+                <p:commandButton value="Als geborgen melden" icon="pi pi-check-circle"
+                                 action="#{netzDetailController.alsGeborgenMelden}"
+                                 update="@form" styleClass="ui-button-success"/>
+            </h:panelGroup>
         </h:panelGroup>
         </h:form>
 

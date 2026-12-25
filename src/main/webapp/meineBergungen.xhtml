@@ -49,6 +49,13 @@
                                      : netz.status == 'GEBORGEN' ? 'success' : 'danger'}"/>
                 </p:column>
 
+                <p:column headerText="" style="width: 13em;">
+                    <p:commandButton value="Geborgen" icon="pi pi-check-circle"
+                                     action="#{meineBergungenController.alsGeborgenMelden(netz.id)}"
+                                     update="@form" styleClass="ui-button-success ui-button-sm"
+                                     rendered="#{netz.status == 'BERGUNG_BEVORSTEHEND'}"/>
+                </p:column>
+
                 <p:column headerText="" style="width: 7em;">
                     <p:button value="Details" icon="pi pi-search" outcome="netz"
                               styleClass="ui-button-outlined ui-button-sm">

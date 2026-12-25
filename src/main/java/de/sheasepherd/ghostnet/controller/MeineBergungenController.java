@@ -5,6 +5,9 @@ import java.util.List;
 
 import de.sheasepherd.ghostnet.dao.GeisternetzDao;
 import de.sheasepherd.ghostnet.model.Geisternetz;
+import de.sheasepherd.ghostnet.util.AktionNichtMoeglichException;
+import jakarta.faces.application.FacesMessage;
+import jakarta.faces.context.FacesContext;
 import jakarta.annotation.PostConstruct;
 import jakarta.faces.view.ViewScoped;
 import jakarta.inject.Inject;
@@ -30,6 +33,18 @@ public class MeineBergungenController implements Serializable {
         if (anmeldung.isAngemeldet()) {
             netze = netzDao.netzeVon(anmeldung.getPerson().getId());
         }
+    }
+
+    public void alsGeborgenMelden(Long netzId) {
+        FacesContext ctx = FacesContext.getCurrentInstance();
+        try {
+            netzDao.alsGeborgenMelden(netzId, anmeldung.getPerson().getId());
+            ctx.addMessage(null, new FacesMessage(FacesMessage.SEVERITY_INFO,
+                    "Netz " + netzId + " ist als geborgen gemeldet. Danke!", null));
+        } catch (AktionNichtMoeglichException e) {
+            ctx.addMessage(null, new FacesMessage(FacesMessage.SEVERITY_ERROR, e.getMessage(), null));
+        }
+        laden();
     }
 
     public List<Geisternetz> getNetze() {
