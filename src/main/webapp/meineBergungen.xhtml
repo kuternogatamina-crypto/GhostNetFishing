@@ -1,0 +1,61 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="jakarta.faces.html"
+                xmlns:f="jakarta.faces.core"
+                xmlns:ui="jakarta.faces.facelets"
+                xmlns:p="http://primefaces.org/ui"
+                template="/WEB-INF/templates/layout.xhtml">
+
+    <ui:define name="titel">Meine Bergungen</ui:define>
+
+    <ui:define name="inhalt">
+        <h2>Meine Bergungen</h2>
+
+        <h:panelGroup rendered="#{not anmeldung.angemeldet}">
+            <p>Diese Seite ist nur für angemeldete Personen.
+               Bitte <h:link outcome="login" value="anmelden"/>.</p>
+        </h:panelGroup>
+
+        <h:form id="meineForm" rendered="#{anmeldung.angemeldet}">
+            <p>Hier siehst du alle Netze, für deren Bergung du eingetragen bist.</p>
+
+            <p:dataTable id="tabelle" var="netz" value="#{meineBergungenController.netze}"
+                         emptyMessage="Du hast noch keine Bergung übernommen.">
+
+                <p:column headerText="Nr." style="width: 4em;">
+                    <h:link outcome="netz" value="#{netz.id}">
+                        <f:param name="id" value="#{netz.id}"/>
+                    </h:link>
+                </p:column>
+
+                <p:column headerText="Position">
+                    <h:outputText value="#{netz.breitengrad}">
+                        <f:convertNumber minFractionDigits="4" maxFractionDigits="6" locale="de"/>
+                    </h:outputText>
+                    <h:outputText value=" / "/>
+                    <h:outputText value="#{netz.laengengrad}">
+                        <f:convertNumber minFractionDigits="4" maxFractionDigits="6" locale="de"/>
+                    </h:outputText>
+                </p:column>
+
+                <p:column headerText="Größe (m²)">
+                    <h:outputText value="#{netz.geschaetzteGroesse}">
+                        <f:convertNumber locale="de"/>
+                    </h:outputText>
+                </p:column>
+
+                <p:column headerText="Status">
+                    <p:tag value="#{netz.status.bezeichnung}"
+                           severity="#{netz.status == 'BERGUNG_BEVORSTEHEND' ? 'info'
+                                     : netz.status == 'GEBORGEN' ? 'success' : 'danger'}"/>
+                </p:column>
+
+                <p:column headerText="" style="width: 7em;">
+                    <p:button value="Details" icon="pi pi-search" outcome="netz"
+                              styleClass="ui-button-outlined ui-button-sm">
+                        <f:param name="id" value="#{netz.id}"/>
+                    </p:button>
+                </p:column>
+            </p:dataTable>
+        </h:form>
+    </ui:define>
+</ui:composition>
