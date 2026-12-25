@@ -47,6 +47,20 @@ public class NetzDetailController implements Serializable {
         laden();
     }
 
+    public void alsGeborgenMelden() {
+        if (!anmeldung.isAngemeldet()) {
+            meldung(FacesMessage.SEVERITY_ERROR, "Bitte melde dich an.");
+            return;
+        }
+        try {
+            netzDao.alsGeborgenMelden(id, anmeldung.getPerson().getId());
+            meldung(FacesMessage.SEVERITY_INFO, "Das Netz ist als geborgen gemeldet. Danke!");
+        } catch (AktionNichtMoeglichException e) {
+            meldung(FacesMessage.SEVERITY_ERROR, e.getMessage());
+        }
+        laden();
+    }
+
     private void meldung(FacesMessage.Severity art, String text) {
         FacesContext.getCurrentInstance().addMessage(null, new FacesMessage(art, text, null));
     }
