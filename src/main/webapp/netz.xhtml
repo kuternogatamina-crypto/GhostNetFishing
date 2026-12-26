@@ -77,7 +77,30 @@
                                  action="#{netzDetailController.alsGeborgenMelden}"
                                  update="@form" styleClass="ui-button-success"/>
             </h:panelGroup>
+
+            <h:panelGroup layout="block" style="margin-top: 1em;"
+                          rendered="#{netz.status == 'GEMELDET' or netz.status == 'BERGUNG_BEVORSTEHEND'}">
+                <p:commandButton value="Als verschollen melden" icon="pi pi-exclamation-triangle"
+                                 action="#{netzDetailController.alsVerschollenMelden}" update="@form"
+                                 styleClass="ui-button-danger ui-button-outlined"
+                                 rendered="#{anmeldung.angemeldet}">
+                    <p:confirm header="Netz als verschollen melden"
+                               message="Bist du sicher, dass das Netz am gemeldeten Ort nicht mehr zu finden ist?"
+                               icon="pi pi-exclamation-triangle"/>
+                </p:commandButton>
+                <h:panelGroup rendered="#{not anmeldung.angemeldet}">
+                    Ist das Netz nicht mehr auffindbar? Zum Melden bitte
+                    <h:link outcome="login" value="anmelden"/>.
+                </h:panelGroup>
+            </h:panelGroup>
         </h:panelGroup>
+
+            <p:confirmDialog global="true" showEffect="fade" hideEffect="fade" responsive="true" width="420">
+                <p:commandButton value="Ja, verschollen" type="button"
+                                 styleClass="ui-confirmdialog-yes ui-button-danger"/>
+                <p:commandButton value="Abbrechen" type="button"
+                                 styleClass="ui-confirmdialog-no ui-button-flat"/>
+            </p:confirmDialog>
         </h:form>
 
         <p style="margin-top: 1em;">
