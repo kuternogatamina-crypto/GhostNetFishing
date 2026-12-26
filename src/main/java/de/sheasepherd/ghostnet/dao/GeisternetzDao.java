@@ -105,6 +105,35 @@ public class GeisternetzDao {
         }
     }
 
+    public void alsVerschollenMelden(Long netzId, Long personId) {
+        EntityManager em = jpa.erzeugeEntityManager();
+        EntityTransaction tx = em.getTransaction();
+        try {
+            tx.begin();
+            Geisternetz netz = em.find(Geisternetz.class, netzId);
+            // nur vor der Bergung möglich
+            if (netz == null || (netz.getStatus() != NetzStatus.GEMELDET
+                    && netz.getStatus() != NetzStatus.BERGUNG_BEVORSTEHEND)) {
+                throw new AktionNichtMoeglichException("Dieses Netz kann nicht mehr als verschollen gemeldet werden.");
+            }
+            netz.setVerschollenGemeldetVon(em.getReference(Person.class, personId));
+            netz.setStatus(NetzStatus.VERSCHOLLEN);
+            tx.commit();
+        } catch (RollbackException | OptimisticLockException e) {
+            if (tx.isActive()) {
+                tx.rollback();
+            }
+            throw new AktionNichtMoeglichException("Das Netz wurde gerade geändert. Bitte lade die Seite neu.");
+        } catch (RuntimeException e) {
+            if (tx.isActive()) {
+                tx.rollback();
+            }
+            throw e;
+        } finally {
+            em.close();
+        }
+    }
+
     public Geisternetz finde(Long id) {
         EntityManager em = jpa.erzeugeEntityManager();
         try {

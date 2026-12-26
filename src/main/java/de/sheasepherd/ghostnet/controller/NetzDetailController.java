@@ -61,6 +61,21 @@ public class NetzDetailController implements Serializable {
         laden();
     }
 
+    public void alsVerschollenMelden() {
+        // nicht anonym möglich
+        if (!anmeldung.isAngemeldet()) {
+            meldung(FacesMessage.SEVERITY_ERROR, "Bitte melde dich an, um ein Netz als verschollen zu melden.");
+            return;
+        }
+        try {
+            netzDao.alsVerschollenMelden(id, anmeldung.getPerson().getId());
+            meldung(FacesMessage.SEVERITY_INFO, "Das Netz ist als verschollen gemeldet. Danke für den Hinweis!");
+        } catch (AktionNichtMoeglichException e) {
+            meldung(FacesMessage.SEVERITY_ERROR, e.getMessage());
+        }
+        laden();
+    }
+
     private void meldung(FacesMessage.Severity art, String text) {
         FacesContext.getCurrentInstance().addMessage(null, new FacesMessage(art, text, null));
     }
