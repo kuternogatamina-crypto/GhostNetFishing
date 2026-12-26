@@ -56,6 +56,11 @@
 
                     <strong>Bergende Person</strong>
                     <h:outputText value="#{netz.bergendePerson == null ? 'noch niemand' : netz.bergendePerson.name}"/>
+
+                    <h:outputText value="Verschollen gemeldet von" style="font-weight: bold;"
+                                  rendered="#{netz.verschollenGemeldetVon != null}"/>
+                    <h:outputText value="#{netz.verschollenGemeldetVon.name}"
+                                  rendered="#{netz.verschollenGemeldetVon != null}"/>
                 </div>
             </p:panel>
 
