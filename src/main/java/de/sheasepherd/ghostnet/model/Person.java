@@ -40,10 +40,6 @@ public class Person implements Serializable {
 
     public Long getId() { return id; }
 
-    public boolean hatKonto() {
-        return benutzername != null;
-    }
-
     public String getName() { return name; }
     public void setName(String name) { this.name = name; }
 
