@@ -17,13 +17,18 @@
                 <div class="formular-raster">
                     <p:outputLabel for="name" value="Name"/>
                     <p:inputText id="name" value="#{registrierungController.name}" maxlength="100"
-                                 required="true" requiredMessage="Bitte deinen Namen angeben."/>
+                                 required="true" requiredMessage="Bitte deinen Namen angeben."
+                                 placeholder="z. B. Anna Becker"
+                                 validatorMessage="Der Name muss mindestens 2 Zeichen lang sein und Buchstaben enthalten.">
+                        <f:validateRegex pattern="(?=.*\p{L})\s*\S.*\S\s*"/>
+                    </p:inputText>
 
                     <p:outputLabel for="telefon" value="Telefonnummer"/>
                     <p:inputText id="telefon" value="#{registrierungController.telefon}" maxlength="30"
                                  required="true" requiredMessage="Bitte eine Telefonnummer angeben."
-                                 validatorMessage="Bitte eine gültige Telefonnummer angeben (nur Ziffern, Leerzeichen, +, -, /, Klammern).">
-                        <f:validateRegex pattern="[0-9+ ()/-]{5,30}"/>
+                                 placeholder="z. B. 0151 2345678"
+                                 validatorMessage="Die Telefonnummer braucht mindestens 5 Ziffern. Erlaubt sind außerdem Leerzeichen, +, -, / und Klammern.">
+                        <f:validateRegex pattern="(?=(?:\D*\d){5})[0-9+ ()/-]{5,30}"/>
                     </p:inputText>
 
                     <p:outputLabel for="benutzer" value="Benutzername (3 bis 30 Zeichen)"/>
