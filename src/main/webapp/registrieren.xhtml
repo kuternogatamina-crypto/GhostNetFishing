@@ -26,9 +26,13 @@
                         <f:validateRegex pattern="[0-9+ ()/-]{5,30}"/>
                     </p:inputText>
 
-                    <p:outputLabel for="benutzer" value="Benutzername"/>
-                    <p:inputText id="benutzer" value="#{registrierungController.benutzername}" maxlength="50"
-                                 required="true" requiredMessage="Bitte einen Benutzernamen wählen."/>
+                    <p:outputLabel for="benutzer" value="Benutzername (3 bis 30 Zeichen)"/>
+                    <p:inputText id="benutzer" value="#{registrierungController.benutzername}" maxlength="30"
+                                 required="true" requiredMessage="Bitte einen Benutzernamen wählen."
+                                 placeholder="z. B. anna.meer"
+                                 validatorMessage="Der Benutzername darf nur Buchstaben, Ziffern, Punkt, - und _ enthalten, ohne Leerzeichen, und muss 3 bis 30 Zeichen lang sein.">
+                        <f:validateRegex pattern="[A-Za-z0-9._-]{3,30}"/>
+                    </p:inputText>
 
                     <p:outputLabel for="pw1" value="Passwort (mind. 8 Zeichen)"/>
                     <p:password id="pw1" value="#{registrierungController.passwort}" feedback="true"
