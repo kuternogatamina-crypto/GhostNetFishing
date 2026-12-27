@@ -5,15 +5,16 @@
                 xmlns:p="http://primefaces.org/ui"
                 template="/WEB-INF/templates/layout.xhtml">
 
+    <ui:define name="metadata">
+        <f:metadata>
+            <f:viewAction action="#{meineBergungenController.pruefeAnmeldung}"/>
+        </f:metadata>
+    </ui:define>
+
     <ui:define name="titel">Meine Bergungen</ui:define>
 
     <ui:define name="inhalt">
         <h2>Meine Bergungen</h2>
-
-        <h:panelGroup rendered="#{not anmeldung.angemeldet}">
-            <p>Diese Seite ist nur für angemeldete Personen.
-               Bitte <h:link outcome="login" value="anmelden"/>.</p>
-        </h:panelGroup>
 
         <h:form id="meineForm" rendered="#{anmeldung.angemeldet}">
             <p>Hier siehst du alle Netze, für deren Bergung du eingetragen bist.</p>

@@ -35,6 +35,18 @@ public class MeineBergungenController implements Serializable {
         }
     }
 
+    // ohne Anmeldung direkt zur Login-Seite
+    public String pruefeAnmeldung() {
+        if (anmeldung.isAngemeldet()) {
+            return null;
+        }
+        FacesContext ctx = FacesContext.getCurrentInstance();
+        ctx.getExternalContext().getFlash().setKeepMessages(true);
+        ctx.addMessage(null, new FacesMessage(FacesMessage.SEVERITY_INFO,
+                "Bitte melde dich an, um deine Bergungen zu sehen.", null));
+        return "/login?faces-redirect=true";
+    }
+
     public void alsGeborgenMelden(Long netzId) {
         FacesContext ctx = FacesContext.getCurrentInstance();
         try {
