@@ -19,14 +19,20 @@
                     <p:outputLabel for="breite" value="Breitengrad (−90 bis 90)"/>
                     <p:inputNumber id="breite" value="#{meldenController.breitengrad}"
                                    required="true" requiredMessage="Bitte den Breitengrad angeben."
-                                   minValue="-90" maxValue="90" decimalPlaces="6" placeholder="z. B. 54,1820"
-                                   decimalSeparator="," thousandSeparator=""/>
+                                   validatorMessage="Der Breitengrad muss zwischen −90 und 90 liegen."
+                                   decimalPlaces="6" placeholder="z. B. 54,1820"
+                                   decimalSeparator="," thousandSeparator="">
+                        <f:validateDoubleRange minimum="-90" maximum="90"/>
+                    </p:inputNumber>
 
                     <p:outputLabel for="laenge" value="Längengrad (−180 bis 180)"/>
                     <p:inputNumber id="laenge" value="#{meldenController.laengengrad}"
                                    required="true" requiredMessage="Bitte den Längengrad angeben."
-                                   minValue="-180" maxValue="180" decimalPlaces="6" placeholder="z. B. 7,8850"
-                                   decimalSeparator="," thousandSeparator=""/>
+                                   validatorMessage="Der Längengrad muss zwischen −180 und 180 liegen."
+                                   decimalPlaces="6" placeholder="z. B. 7,8850"
+                                   decimalSeparator="," thousandSeparator="">
+                        <f:validateDoubleRange minimum="-180" maximum="180"/>
+                    </p:inputNumber>
 
                     <p:outputLabel for="groesse" value="Geschätzte Größe in m²"/>
                     <p:inputNumber id="groesse" value="#{meldenController.geschaetzteGroesse}"
