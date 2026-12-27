@@ -45,8 +45,7 @@
 
                 <p:column headerText="Status">
                     <p:tag value="#{netz.status.bezeichnung}"
-                           severity="#{netz.status == 'BERGUNG_BEVORSTEHEND' ? 'info'
-                                     : netz.status == 'GEBORGEN' ? 'success' : 'danger'}"/>
+                           severity="#{netz.status.farbe}"/>
                 </p:column>
 
                 <p:column headerText="" style="width: 13em;">

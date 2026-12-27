@@ -46,7 +46,7 @@
 
                 <p:column headerText="Status" sortBy="#{netz.status}">
                     <p:tag value="#{netz.status.bezeichnung}"
-                           severity="#{netz.status == 'GEMELDET' ? 'warning' : 'info'}"/>
+                           severity="#{netz.status.farbe}"/>
                 </p:column>
                 <p:column headerText="Bergende Person">
                     #{netz.bergendePerson == null ? 'noch niemand' : netz.bergendePerson.name}

@@ -29,9 +29,7 @@
                 <div class="formular-raster">
                     <strong>Status</strong>
                     <p:tag value="#{netz.status.bezeichnung}"
-                           severity="#{netz.status == 'GEMELDET' ? 'warning'
-                                     : netz.status == 'BERGUNG_BEVORSTEHEND' ? 'info'
-                                     : netz.status == 'GEBORGEN' ? 'success' : 'danger'}"/>
+                           severity="#{netz.status.farbe}"/>
 
                     <strong>Gemeldet am</strong>
                     <h:outputText value="#{netz.gemeldetAm}">
