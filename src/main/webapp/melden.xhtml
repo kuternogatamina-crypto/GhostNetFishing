@@ -10,7 +10,8 @@
     <ui:define name="inhalt">
         <h2>Geisternetz melden</h2>
         <p>Gib die Position in Dezimalgrad an, zum Beispiel 54,3210 und 10,1234.
-           Nördliche Breite und östliche Länge sind positiv, südliche und westliche negativ.</p>
+           Nördliche Breite und östliche Länge sind positiv, südliche und westliche negativ.
+           Die Koordinaten zeigt zum Beispiel das GPS-Gerät an Bord oder die Karten-App auf dem Handy.</p>
 
         <h:form id="meldeForm">
             <p:panel header="Angaben zum Netz">
@@ -18,21 +19,22 @@
                     <p:outputLabel for="breite" value="Breitengrad (−90 bis 90)"/>
                     <p:inputNumber id="breite" value="#{meldenController.breitengrad}"
                                    required="true" requiredMessage="Bitte den Breitengrad angeben."
-                                   minValue="-90" maxValue="90" decimalPlaces="6"
+                                   minValue="-90" maxValue="90" decimalPlaces="6" placeholder="z. B. 54,1820"
                                    decimalSeparator="," thousandSeparator=""/>
 
                     <p:outputLabel for="laenge" value="Längengrad (−180 bis 180)"/>
                     <p:inputNumber id="laenge" value="#{meldenController.laengengrad}"
                                    required="true" requiredMessage="Bitte den Längengrad angeben."
-                                   minValue="-180" maxValue="180" decimalPlaces="6"
+                                   minValue="-180" maxValue="180" decimalPlaces="6" placeholder="z. B. 7,8850"
                                    decimalSeparator="," thousandSeparator=""/>
 
                     <p:outputLabel for="groesse" value="Geschätzte Größe in m²"/>
                     <p:inputNumber id="groesse" value="#{meldenController.geschaetzteGroesse}"
                                    required="true" requiredMessage="Bitte die geschätzte Größe angeben."
-                                   minValue="1" maxValue="1000000" decimalPlaces="0"
+                                   minValue="1" maxValue="1000000" decimalPlaces="0" placeholder="z. B. 50"
                                    thousandSeparator="."/>
                 </div>
+                <p style="margin-bottom: 0; color: #555;">Eine grobe Schätzung der Größe reicht.</p>
             </p:panel>
 
             <p:panel header="Angaben zu dir" style="margin-top: 1em;">
