@@ -26,6 +26,11 @@
         <location>/index.xhtml</location>
     </error-page>
 
+    <error-page>
+        <error-code>404</error-code>
+        <location>/nichtGefunden.xhtml</location>
+    </error-page>
+
     <welcome-file-list>
         <welcome-file>index.xhtml</welcome-file>
     </welcome-file-list>
