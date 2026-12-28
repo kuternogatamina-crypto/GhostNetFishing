@@ -1,0 +1,16 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="jakarta.faces.html"
+                xmlns:ui="jakarta.faces.facelets"
+                xmlns:p="http://primefaces.org/ui"
+                template="/WEB-INF/templates/layout.xhtml">
+
+    <ui:define name="titel">Fehler</ui:define>
+
+    <ui:define name="inhalt">
+        <h2>Da ist leider etwas schiefgelaufen</h2>
+        <p>Bitte versuche es gleich noch einmal. Falls der Fehler wieder auftritt,
+           starte über die Startseite neu.</p>
+
+        <p:button value="Zur Startseite" icon="pi pi-home" outcome="/index"/>
+    </ui:define>
+</ui:composition>
