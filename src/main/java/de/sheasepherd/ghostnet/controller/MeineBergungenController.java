@@ -42,7 +42,7 @@ public class MeineBergungenController implements Serializable {
         }
         FacesContext ctx = FacesContext.getCurrentInstance();
         ctx.getExternalContext().getFlash().setKeepMessages(true);
-        ctx.addMessage(null, new FacesMessage(FacesMessage.SEVERITY_INFO,
+        ctx.addMessage(null, new FacesMessage(FacesMessage.SEVERITY_WARN,
                 "Bitte melde dich an, um deine Bergungen zu sehen.", null));
         return "/login?faces-redirect=true&ziel=meineBergungen";
     }

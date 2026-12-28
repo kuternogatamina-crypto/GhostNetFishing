@@ -18,6 +18,11 @@
         .kacheln { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1em; }
         .kachel-zahl { font-size: 2em; font-weight: bold; }
         .formular-raster .ui-tag { justify-self: start; }
+        /* Erfolgsmeldungen grün statt blau */
+        .ui-messages .ui-messages-info { background: #d7f0dc !important; border-color: #2e7d32 !important; color: #1e5631 !important; }
+        .ui-messages .ui-messages-info .ui-messages-info-icon,
+        .ui-messages .ui-messages-info .ui-messages-close { color: #1e5631 !important; }
+        .ui-messages .ui-messages-info .ui-messages-close { background: #b9e2c1 !important; }
     </style>
 </h:head>
 <h:body>
