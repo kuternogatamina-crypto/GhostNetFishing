@@ -69,7 +69,7 @@
                                  update="@form" rendered="#{anmeldung.angemeldet}"/>
                 <h:panelGroup rendered="#{not anmeldung.angemeldet}">
                     Um die Bergung zu übernehmen, bitte
-                    <h:link outcome="login" value="anmelden"/>.
+                    <h:link outcome="login" value="anmelden"><f:param name="ziel" value="netz"/><f:param name="id" value="#{netz.id}"/></h:link>.
                 </h:panelGroup>
             </h:panelGroup>
 
@@ -93,7 +93,7 @@
                 </p:commandButton>
                 <h:panelGroup rendered="#{not anmeldung.angemeldet}">
                     Ist das Netz nicht mehr auffindbar? Zum Melden bitte
-                    <h:link outcome="login" value="anmelden"/>.
+                    <h:link outcome="login" value="anmelden"><f:param name="ziel" value="netz"/><f:param name="id" value="#{netz.id}"/></h:link>.
                 </h:panelGroup>
             </h:panelGroup>
         </h:panelGroup>

@@ -13,6 +13,8 @@
            <h:link outcome="registrieren" value="Hier registrieren"/>.</p>
 
         <h:form id="loginForm">
+            <input type="hidden" name="ziel" value="#{loginController.ziel}"/>
+            <input type="hidden" name="id" value="#{loginController.netzId}"/>
             <p:panel style="max-width: 520px;">
                 <div class="formular-raster">
                     <p:outputLabel for="benutzer" value="Benutzername"/>

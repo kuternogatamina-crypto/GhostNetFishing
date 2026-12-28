@@ -44,7 +44,7 @@ public class MeineBergungenController implements Serializable {
         ctx.getExternalContext().getFlash().setKeepMessages(true);
         ctx.addMessage(null, new FacesMessage(FacesMessage.SEVERITY_INFO,
                 "Bitte melde dich an, um deine Bergungen zu sehen.", null));
-        return "/login?faces-redirect=true";
+        return "/login?faces-redirect=true&ziel=meineBergungen";
     }
 
     public void alsGeborgenMelden(Long netzId) {

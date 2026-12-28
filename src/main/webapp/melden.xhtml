@@ -60,7 +60,7 @@
                     <h:panelGroup layout="block"
                                   rendered="#{not meldenController.anonym and not anmeldung.angemeldet}">
                         Um mit deinem Namen zu melden, musst du angemeldet sein.
-                        <h:link outcome="login" value="Anmelden"/> oder
+                        <h:link outcome="login" value="Anmelden"><f:param name="ziel" value="melden"/></h:link> oder
                         <h:link outcome="registrieren" value="Registrieren"/>.
                         Ohne Anmeldung kannst du jederzeit anonym melden.
                     </h:panelGroup>
