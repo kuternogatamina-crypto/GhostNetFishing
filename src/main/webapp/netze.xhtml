@@ -46,9 +46,10 @@
                 </p:column>
 
                 <p:column headerText="Status" sortBy="#{netz.status}" filterBy="#{netz.status.bezeichnung}"
-                          filterMatchMode="exact">
+                          filterMatchMode="exact" filterValue="#{netzListeController.statusFilter}">
                     <f:facet name="filter">
-                        <p:selectOneMenu onchange="PF('netzTabelleWidget').filter()">
+                        <p:selectOneMenu value="#{netzListeController.statusFilter}"
+                                         onchange="PF('netzTabelleWidget').filter()">
                             <f:selectItem itemLabel="Alle" itemValue="" noSelectionOption="true"/>
                             <f:selectItems value="#{netzListeController.alleStatus}" var="s"
                                            itemLabel="#{s.bezeichnung}" itemValue="#{s.bezeichnung}"/>
