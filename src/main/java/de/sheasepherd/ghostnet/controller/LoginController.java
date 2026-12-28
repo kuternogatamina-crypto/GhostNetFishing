@@ -36,7 +36,8 @@ public class LoginController {
     @PostConstruct
     public void zielLesen() {
         Map<String, String> param = FacesContext.getCurrentInstance().getExternalContext().getRequestParameterMap();
-        ziel = ERLAUBTE_ZIELE.contains(param.get("ziel")) ? param.get("ziel") : null;
+        String z = param.get("ziel");
+        ziel = z != null && ERLAUBTE_ZIELE.contains(z) ? z : null;
         try {
             netzId = param.get("id") == null ? null : Long.valueOf(param.get("id"));
         } catch (NumberFormatException e) {
